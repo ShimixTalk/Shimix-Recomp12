@@ -67,7 +67,7 @@ var E={},PH=D.phases,DL=D.allegees;
 D.seances.forEach(function(s){E[s.id]=[s.titre,s.exercices.map(function(e){return [e.nom,e.consigne,e.repos].concat(e.series,[e.maison,e.douleur])})]});
 var st={},mem=0;
 try{st=JSON.parse(localStorage.getItem("r12")||"{}")}catch(e){}
-var APP_VERSION="1.1.1"; // à augmenter en même temps que version.json à chaque mise en ligne
+var APP_VERSION="1.1.2"; // à augmenter en même temps que version.json à chaque mise en ligne
 function sane(o){if(!o||typeof o!="object"||Array.isArray(o))return null;var w=parseInt(o._w,10);o._w=w>=1&&w<=12?w:1;if(!E[o._s])o._s="A";return o}
 st=sane(st)||{};
 function save(){try{localStorage.setItem("r12",JSON.stringify(st))}catch(e){}}
