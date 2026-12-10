@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RECOMP 12</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mu:#64748b;--ln:#e2e8f0;--ac:#ea580c;--in:#fff7ed;--fgb:#F1F5F9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#e5e7eb;--mu:#94a3b8;--ln:#26324a;--ac:#fb923c;--in:#1c2640;--fgb:#2a3a52}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#e5e7eb;--mu:#94a3b8;--ln:#26324a;--ac:#fb923c;--in:#1c2640;--fgb:#2a3a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:baseline}
+h1{margin:0;font-size:22px;letter-spacing:.5px}h1 b{color:var(--ac)}
+header small{color:var(--mu)}
+main{padding:6px 14px 96px;max-width:640px;margin:0 auto}
+h2{font-size:17px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input,textarea{font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--ln);border-radius:8px;padding:9px;min-width:0}
+input{width:100%}
+select{padding:9px 12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.mu{color:var(--mu);font-size:13px}
+.ex b{font-size:16px}
+.links a{color:var(--ac);font-weight:600;text-decoration:none;margin-right:14px;font-size:14px}
+.set{display:grid;grid-template-columns:34px 1fr 1fr auto;gap:8px;align-items:center;margin-top:7px}
+.set span{color:var(--mu);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:6px 0}
+nav button.on{color:var(--ac);font-weight:700}
+nav i{display:block;font-style:normal;font-size:20px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+td,th{padding:3px;font-size:12px;text-align:center}
+td input{padding:7px 4px;text-align:center}
+.big{font-size:22px;font-weight:700;color:var(--ac)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.s{padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit}
+li{margin:3px 0}
+.ex details{margin:2px 0 4px;font-size:13px}.ex summary{cursor:pointer;color:var(--ac);font-weight:600}
+.fg{display:block;width:100%;height:220px;background:var(--fgb);border-radius:10px;margin:8px 0 2px}
+.rt{padding:8px 9px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--ac);font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+#rt{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;background:var(--tx);color:var(--bg);border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);z-index:5}
+#rt.on{display:flex}#rt b{font-size:24px;font-variant-numeric:tabular-nums;min-width:64px}#rt .bar{flex:1;height:6px;border-radius:3px;background:rgba(127,127,127,.35);overflow:hidden}#rt .bar i{display:block;height:100%;background:var(--ac)}
+#rt button{border:0;border-radius:9px;padding:8px 10px;font:inherit;font-weight:600;background:var(--ac);color:#fff}#rt.fin{background:var(--ac);color:#fff;animation:pl .6s 3}#rt.fin .bar{display:none}@keyframes pl{50%{transform:scale(1.04)}}
+.maj{position:relative;border:1.5px solid var(--ln);background:none;color:var(--mu);border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;margin-left:8px}
+.maj.on{border-color:var(--ac);background:var(--ac);color:#fff}.maj.on::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px var(--bg)}.maj small{font-weight:600;letter-spacing:0;margin-left:4px}
+.done{display:flex;align-items:center;gap:10px;font-weight:600}.done input{width:24px;height:24px;accent-color:var(--ac)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;margin-top:8px}.cal span{padding:6px 0;border-radius:8px}.cal .h{color:var(--mu);font-weight:600}.cal .ok{background:var(--ac);color:#fff;font-weight:700}.cal .td{outline:1.5px solid var(--ac)}
+.ch{display:block;width:100%;height:auto;margin-top:6px}.ch text{font-size:10px;fill:var(--mu)}.ch .v{fill:var(--tx);font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>RECOMP <b>12</b></h1><span><small>Musculation débutant</small><button class="maj" id="maj" disabled aria-label="Application à jour">MAJ</button></span></header>
+<main id="m"></main>
+<nav id="n"></nav>
+<div id="rt" role="timer" aria-live="polite"></div>
+<input type="file" id="rsf" accept=".json,application/json" hidden>
+<script>
+var D={"plan":[["1 - 3","Fondation","3 x 10-12","6 - 7","Apprendre les mouvements, créer l'habitude"],["4","Allégée","-1 série, -10 % de charge","6","Récupérer et consolider la technique"],["5 - 7","Construction","3-4 x 8-10","7 - 8","Augmenter les charges, prendre du muscle"],["8","Allégée","-1 série, -10 % de charge","6","Récupérer avant l'intensification"],["9 - 11","Intensification","3-4 x 6-10","8 - 9","Charges plus lourdes, force et densité musculaire"],["12","Allégée + bilan","-1 série, -10 % de charge","6","Récupérer, mesurer, comparer aux photos"]],"phases":["Phase 1 : Fondation","Phase 2 : Construction","Phase 3 : Intensification"],"allegees":[4,8,12],"seances":[{"id":"A","titre":"Jambes + haut du corps (poussée)","exercices":[{"nom":"Squat (goblet ou barre)","court":"Squat goblet / barre","consigne":"Dos neutre, genoux dans l'axe des pieds, cuisses parallèles","repos":"2 min","series":[[3,"10-12"],[4,"8-10"],[4,"6-8"]],"maison":"Squat goblet avec un haltère, un kettlebell ou un sac lesté","douleur":"Genoux : squat sur banc (assis-debout), amplitude réduite"},{"nom":"Développé couché haltères","court":"Dév. couché haltères","consigne":"Omoplates serrées, coudes à 45° du buste, descente 2 secondes","repos":"2 min","series":[[3,"10-12"],[4,"8-10"],[4,"6-8"]],"maison":"Développé haltères au sol, ou pompes","douleur":"Épaules : prise neutre (paumes face à face), descends moins bas"},{"nom":"Rowing poulie basse","court":"Rowing poulie basse","consigne":"Poitrine haute, tire les coudes vers les hanches","repos":"90 s","series":[[3,"10-12"],[3,"8-10"],[4,"8-10"]],"maison":"Rowing élastique assis, ou rowing haltères buste penché","douleur":"Bas du dos : rowing haltères poitrine en appui sur un banc incliné"},{"nom":"Développé militaire haltères","court":"Dév. militaire haltères","consigne":"Assis, dossier droit, abdos serrés, ne cambre pas le bas du dos","repos":"90 s","series":[[3,"10-12"],[3,"8-10"],[4,"8-10"]],"maison":"Même exercice assis sur une chaise, haltères ou élastique","douleur":"Épaules : prise neutre, ou dossier incliné à 60°"},{"nom":"Extension triceps poulie","court":"Extension triceps","consigne":"Coudes collés au corps, extension complète","repos":"60 s","series":[[3,"12-15"],[3,"10-12"],[3,"10-12"]],"maison":"Extension triceps avec un élastique, ou haltère au-dessus de la tête","douleur":"Coudes : élastique léger, 15 à 20 répétitions"},{"nom":"Planche (gainage)","court":"Planche","consigne":"Corps aligné, fessiers et abdos serrés, ne creuse pas le dos","repos":"45 s","series":[[3,"30 s"],[3,"40 s"],[3,"50 s"]],"maison":"Identique, au sol","douleur":"Bas du dos : planche sur les genoux ou mains sur un banc"}]},{"id":"B","titre":"Chaîne postérieure + tirage","exercices":[{"nom":"Soulevé de terre roumain (haltères)","court":"Soulevé de terre roumain","consigne":"Genoux souples, hanches en arrière, dos plat, haltères près des jambes","repos":"2 min","series":[[3,"10-12"],[4,"8-10"],[4,"8-10"]],"maison":"Même exercice avec haltères, kettlebell ou sac lesté","douleur":"Bas du dos : pont fessier au sol, puis hip thrust"},{"nom":"Tirage vertical poulie","court":"Tirage vertical","consigne":"Épaules basses, tire vers le haut de la poitrine, sans balancer","repos":"90 s","series":[[3,"10-12"],[3,"8-10"],[4,"8-10"]],"maison":"Tirage élastique accroché en hauteur, ou tractions assistées","douleur":"Épaules : prise neutre ou paumes vers toi, amplitude réduite"},{"nom":"Développé incliné haltères","court":"Dév. incliné haltères","consigne":"Banc à 30°, trajectoire verticale, contrôle en bas","repos":"90 s","series":[[3,"10-12"],[3,"8-10"],[3,"8-10"]],"maison":"Pompes mains sur un meuble stable, ou développé au sol","douleur":"Épaules : banc moins incliné (15°), prise neutre"},{"nom":"Fentes arrière haltères (par jambe)","court":"Fentes arrière / jambe","consigne":"Grand pas en arrière, buste droit, genou avant stable","repos":"90 s","series":[[3,"10-12"],[3,"8-10"],[3,"8-10"]],"maison":"Fentes arrière au poids du corps, puis avec un sac lesté","douleur":"Genoux : montée sur une marche basse, ou pas plus court"},{"nom":"Curl biceps haltères","court":"Curl biceps","consigne":"Pas d'élan, coudes fixes, descente lente","repos":"60 s","series":[[3,"12-15"],[3,"10-12"],[3,"10-12"]],"maison":"Curl haltères ou élastique","douleur":"Coudes : curl marteau (paumes face à face)"},{"nom":"Crunch au sol","court":"Crunch","consigne":"Enroule le buste sans tirer sur la nuque, expire en montant","repos":"45 s","series":[[3,"12-15"],[3,"15-20"],[3,"15-20"]],"maison":"Identique, au sol","douleur":"Nuque ou dos : dead bug (sur le dos, bras et jambe opposés)"}]},{"id":"C","titre":"Quadriceps + fessiers + épaules","exercices":[{"nom":"Presse à cuisses","court":"Presse à cuisses","consigne":"Bassin collé au dossier, ne verrouille pas les genoux en haut","repos":"2 min","series":[[3,"10-12"],[4,"10-12"],[4,"8-10"]],"maison":"Squat goblet lent (3 secondes à la descente)","douleur":"Genoux : pieds plus hauts sur la plateforme, amplitude réduite"},{"nom":"Pompes (surélevées si besoin)","court":"Pompes","consigne":"Corps gainé, poitrine près du sol, coudes à 45°","repos":"90 s","series":[[3,"8-12"],[3,"10-15"],[3,"12-15"]],"maison":"Identique, mains sur un meuble stable si besoin","douleur":"Poignets : mains sur des haltères ou sur un banc"},{"nom":"Rowing un bras haltère (par bras)","court":"Rowing un bras / bras","consigne":"Dos plat, tire le coude vers la hanche","repos":"90 s","series":[[3,"10-12"],[3,"8-10"],[4,"8-10"]],"maison":"Identique, main et genou en appui sur une chaise","douleur":"Bas du dos : poitrine en appui sur un banc incliné"},{"nom":"Hip thrust","court":"Hip thrust","consigne":"Dos sur le banc, menton rentré, pousse par les talons","repos":"90 s","series":[[3,"10-12"],[3,"8-10"],[4,"8-10"]],"maison":"Dos sur un canapé, haltère ou sac sur les hanches","douleur":"Pont fessier au sol, d'abord sans charge"},{"nom":"Élévations latérales","court":"Élévations latérales","consigne":"Légère flexion du coude, monte à hauteur d'épaules","repos":"60 s","series":[[3,"12-15"],[3,"12-15"],[4,"10-12"]],"maison":"Haltères légers, bouteilles d'eau ou élastique","douleur":"Épaules : monte moins haut, charge plus légère"},{"nom":"Gainage latéral (par côté)","court":"Gainage latéral / côté","consigne":"Corps en ligne, hanche haute","repos":"45 s","series":[[3,"20 s"],[3,"30 s"],[3,"40 s"]],"maison":"Identique, au sol","douleur":"Version sur les genoux, jambes fléchies"}]}]};
+// données générées depuis data/sessions.json par src/build_recomp12.py (ne pas modifier à la main)
+var E={},PH=D.phases,DL=D.allegees;
+D.seances.forEach(function(s){E[s.id]=[s.titre,s.exercices.map(function(e){return [e.nom,e.consigne,e.repos].concat(e.series,[e.maison,e.douleur])})]});
+var st={},mem=0;
+try{st=JSON.parse(localStorage.getItem("r12")||"{}")}catch(e){}
+var APP_VERSION="1.1.1"; // à augmenter en même temps que version.json à chaque mise en ligne
+function sane(o){if(!o||typeof o!="object"||Array.isArray(o))return null;var w=parseInt(o._w,10);o._w=w>=1&&w<=12?w:1;if(!E[o._s])o._s="A";return o}
+st=sane(st)||{};
+function save(){try{localStorage.setItem("r12",JSON.stringify(st))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function num(v){var n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)?n:NaN}
+function today(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function secs(t){var n=parseFloat(t);return /min/.test(t)?n*60:n}
+function q(n,t){return encodeURIComponent(n+" "+t)}
+function carnet(){
+ var w=st._w||1,s=st._s||"A",ph=w<=4?0:w<=8?1:2,dl=DL.indexOf(w)>=0,h="";
+ h+='<div class="card"><div class="row"><select id="wk">';
+ for(var i=1;i<=12;i++)h+='<option value="'+i+'"'+(i==w?" selected":"")+'>Semaine '+i+(DL.indexOf(i)>=0?" (allégée)":"")+'</option>';
+ h+='</select><select id="gd"><option value="h"'+(st._g!="f"?" selected":"")+'>Homme</option><option value="f"'+(st._g=="f"?" selected":"")+'>Femme</option></select><span class="mu">'+PH[ph]+'</span></div>';
+ h+='<div class="row tabs" style="margin-top:10px">';
+ ["A","B","C"].forEach(function(k){h+='<button data-s="'+k+'" class="'+(k==s?"on":"")+'">Séance '+k+(st["d"+w+k]?" ✓":"")+'</button>'});
+ h+='</div><p class="mu" style="margin:8px 0 0">'+E[s][0]+(dl?". Semaine allégée : −1 série et −10 % de charge.":"")+'</p></div>';
+ E[s][1].forEach(function(x,ei){
+  var t=x[3+ph],n=dl?Math.max(2,t[0]-1):t[0];
+  h+='<div class="card ex"><b>'+(ei+1)+". "+x[0]+'</b><div class="mu">'+n+" × "+t[1]+" • repos "+x[2]+'</div><div class="mu" style="margin:4px 0 6px">'+x[1]+'</div>';
+  h+='<details class="mu"><summary>Alternatives</summary>Sans machine : '+x[6]+'<br>Si gêne : '+x[7]+'</details>';
+   h+='<svg class="fg" viewBox="0 -105 100 107" data-k="'+s+(ei+1)+'" role="img" aria-label="Animation : '+esc(x[0])+'"></svg>';
+  for(var si=0;si<n;si++){
+   var k="w"+w+s+ei+"_"+si,pk=st["w"+(w-1)+s+ei+"_"+si+"k"],pr=st["w"+(w-1)+s+ei+"_"+si+"r"];
+   h+='<div class="set"><span>S'+(si+1)+'</span><input inputmode="decimal" placeholder="'+esc(pk?pk+" kg":"kg")+'" value="'+esc(st[k+"k"])+'" data-k="'+k+'k"><input inputmode="numeric" placeholder="'+esc(pr?pr+" reps":"reps")+'" value="'+esc(st[k+"r"])+'" data-k="'+k+'r"><button class="rt" data-rt="'+secs(x[2])+'" aria-label="Lancer le repos de '+esc(x[2])+'">⏱ '+x[2]+'</button></div>';
+  }
+  h+='</div>';
+ });
+ h+='<div class="card"><b>Notes</b><textarea rows="3" style="width:100%;margin-top:6px" placeholder="Ressentis, douleurs, records…" data-k="note'+w+s+'">'+esc(st["note"+w+s])+'</textarea></div>';
+ var dd=st["d"+w+s];
+ h+='<label class="card done"><input type="checkbox" data-done="'+w+s+'"'+(dd?" checked":"")+'> Séance '+s+' de la semaine '+w+' faite'+(dd?' <span class="mu">le '+esc(String(dd).split("-").reverse().join("/"))+'</span>':"")+'</label>';
+ return h;
+}
+function prog(){
+ return '<h2>Le plan</h2><div class="card"><ul style="margin:0;padding-left:18px">'+D.plan.map(function(r){return '<li><b>Semaine'+(r[0].length>2?"s ":" ")+r[0]+'</b> : '+r[1]+', '+r[2]+', effort '+r[3]+'/10</li>'}).join("")+'</ul><p class="mu">3 séances par semaine sur des jours non consécutifs (ex. lundi, mercredi, vendredi). 8 000 à 10 000 pas par jour.</p></div>'
+ +'<h2>Progresser</h2><div class="card"><p style="margin:0">Quand tu atteins le haut de la fourchette de répétitions sur toutes les séries, augmente la charge à la séance suivante (haut du corps +1 à 2,5 kg, bas du corps +2,5 à 5 kg), puis repars du bas de la fourchette. Respecte l’effort (RPE) de la phase. Squat et soulevé de terre roumain : RPE 8 maximum.</p></div>'
+ +'<h2>Échauffement</h2><div class="card"><p style="margin:0">5 min de vélo ou de marche inclinée, mobilité épaules et hanches, puis 2 séries légères (50 % puis 70 %) sur le premier exercice et 1 sur le premier exercice du haut du corps.</p></div>'
+ +'<h2>Sauvegarde</h2><div class="card"><p class="mu" style="margin-top:0">Tes données restent sur cet appareil. Fais une Sauvegarde rapide de temps en temps : un fichier « Recomp12-sauvegarde-… .json » à ranger dans iCloud Drive › Sauvegardes Shimix › Recomp12 (sur iPhone : « Enregistrer dans Fichiers »). Restaurer relit ce fichier.</p><div class="row"><button class="s" id="bk">💾 Sauvegarde rapide</button><button class="s" id="rs">Restaurer</button></div><p class="mu"><a href="#" id="rst" style="color:var(--ac)">Restaurer une ancienne sauvegarde copiée en texte</a></p><p class="mu" style="margin-bottom:0">Astuce : ajoute cette page à l’écran d’accueil (Partager puis « Sur l’écran d’accueil » sur iPhone, menu ⋮ puis « Installer » sur Android).</p></div>'
+ +'<p class="mu">Ce programme ne remplace pas l’avis d’un médecin. Consulte un professionnel de santé avant de commencer.</p>';
+}
+function mes(){
+ var c=["Poids kg","Taille cm","Hanches cm","Bras cm","Cuisse cm","Énergie /10"],h='<h2>Suivi des mesures</h2><div class="card wrap"><table><tr><th></th>';
+ c.forEach(function(x){h+="<th>"+x+"</th>"});h+="</tr>";
+ for(var r=0;r<13;r++){h+="<tr><th>"+(r?"S"+r:"Départ")+"</th>";
+  for(var j=0;j<6;j++)h+='<td><input inputmode="decimal" value="'+esc(st["m"+r+"_"+j])+'" data-k="m'+r+"_"+j+'"></td>';
+  h+="</tr>";}
+ return h+'</table></div><p class="mu">Mesure le matin à jeun, toujours dans les mêmes conditions. Photos aux semaines 1, 4, 8 et 12.</p>';
+}
+function mac(){
+ var sx=st.msx||(st._g=="f"?"f":"h"),ac=st.mact||"1.55";
+ function o(v,t,c){return '<option value="'+v+'"'+(v==c?" selected":"")+'>'+t+'</option>'}
+ return '<h2>Calcule tes macros</h2><div class="card"><div class="g" style="margin-bottom:12px"><label class="mu">Sexe<select data-k="msx" style="width:100%;margin-top:4px">'+o("h","Homme",sx)+o("f","Femme",sx)+'</select></label><label class="mu">Âge (ans)<input inputmode="numeric" data-k="mage" value="'+esc(st.mage)+'" style="margin-top:4px"></label><label class="mu">Taille (cm)<input inputmode="numeric" data-k="mcm" value="'+esc(st.mcm)+'" style="margin-top:4px"></label><label class="mu">Poids (kg)<input inputmode="decimal" data-k="mw" value="'+esc(st.mw)+'" style="margin-top:4px"></label></div><label class="mu">Activité en dehors des séances<select data-k="mact" style="width:100%;margin:4px 0 12px">'+o("1.375","Peu actif : moins de 6 000 pas/jour",ac)+o("1.55","Actif : 8 000 à 10 000 pas/jour (conseillé)",ac)+o("1.725","Très actif : métier physique",ac)+'</select></label><div class="g" id="mr"></div><p class="mu" id="mx" style="margin-bottom:0"></p></div><p class="mu">Point de départ : pèse-toi chaque semaine. Si ton poids bouge de plus de 0,5 kg par semaine, ajuste de 100 à 200 kcal. En surpoids important, entre ton poids visé plutôt que ton poids actuel. Ces conseils sont généraux ; en cas de pathologie ou de traitement, demande l’avis d’un médecin ou d’un diététicien.</p>';
+}
+function macros(){
+ var el=document.getElementById("mr");if(!el)return;
+ var p=num(st.mw),a=num(st.mage),t=num(st.mcm),f=(st.msx||(st._g=="f"?"f":"h"))=="f",act=num(st.mact)||1.55,x=document.getElementById("mx");
+ if(!(p>=30&&p<=250&&a>=14&&a<=90&&t>=120&&t<=230)){el.innerHTML='<div class="mu" style="grid-column:1/3">Entre ton âge (14 à 90 ans), ta taille (120 à 230 cm) et ton poids (30 à 250 kg) pour voir tes objectifs.</div>';x.textContent="";return}
+ // Mifflin-St Jeor × activité = entretien ; recomposition : ~5 % sous l'entretien, jamais sous le métabolisme de base, entretien avant 18 ans
+ var mb=10*p+6.25*t-5*a+(f?-161:5),ent=mb*act,k=Math.round(Math.max(mb,a<18?ent:ent*.95)/50)*50;
+ var pr=Math.round(p*1.8),li=Math.round(p*.9),g=Math.max(0,Math.round((k-pr*4-li*9)/4));
+ x.textContent="Entretien estimé : "+Math.round(ent/50)*50+" kcal par jour. Objectif recomposition : à peu près l’entretien, légèrement en dessous (−5 %), avec beaucoup de protéines (1,8 g par kg)."+(a<18?" Moins de 18 ans : on reste à l’entretien, et demande l’avis d’un médecin avant de changer ton alimentation.":"")+" C’est une estimation (à ±10 % près).";
+ function b(l,v,u){return '<div class="card" style="margin:0"><div class="mu">'+l+'</div><div class="big">'+v+' <small>'+u+'</small></div></div>'}
+ el.innerHTML=b("Calories",k,"kcal")+b("Protéines",pr,"g")+b("Glucides",g,"g")+b("Lipides",li,"g");
+}
+var CM=null; // mois affiché dans le calendrier
+function chart(pts,unit,x0){
+ // une seule série : pas de légende, valeur détaillée au survol / à l'appui (title)
+ var W=320,H=150,L=34,R=12,Tp=14,B=24,ys=pts.map(function(p){return p[1]}),lo=Math.min.apply(0,ys),hi=Math.max.apply(0,ys);
+ if(hi-lo<1){lo-=1;hi+=1}else{var m=(hi-lo)*.15;lo-=m;hi+=m}
+ function X(v){return L+(v-x0)*(W-L-R)/(12-x0)}function Y(v){return Tp+(hi-v)*(H-Tp-B)/(hi-lo)}
+ var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe en '+unit+' de '+pts.map(function(p){return (p[0]?"S"+p[0]:"départ")+" "+p[1]}).join(", ")+'">';
+ [lo,(lo+hi)/2,hi].forEach(function(v){var y=Y(v).toFixed(1);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--ln)"/><text x="'+(L-4)+'" y="'+y+'" dy="3" text-anchor="end">'+String(Math.round(v*10)/10).replace(".",",")+'</text>'});
+ for(var w=x0;w<=12;w++)s+='<text x="'+X(w)+'" y="'+(H-8)+'" text-anchor="middle">'+(w?w:"D")+'</text>';
+ s+='<polyline fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" points="'+pts.map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)}).join(" ")+'"/>';
+ pts.forEach(function(p,i){s+='<g><title>'+(p[0]?"Semaine "+p[0]:"Départ")+" : "+String(p[1]).replace(".",",")+" "+unit+'</title><circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="4" fill="var(--ac)" stroke="var(--card)" stroke-width="2"/><circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="12" fill="transparent"/></g>';
+  if(i==pts.length-1)s+='<text class="v" x="'+X(p[0])+'" y="'+(Y(p[1])-8)+'" text-anchor="middle">'+String(p[1]).replace(".",",")+'</text>'});
+ return s+'</svg>';
+}
+function progres(){
+ var dn={},n=0,h='<h2>Séances réalisées</h2><div class="card">';
+ Object.keys(st).forEach(function(k){var m=/^d(\d+)([ABC])$/.exec(k);if(m&&/^\d{4}-\d{2}-\d{2}$/.test(st[k])){n++;(dn[st[k]]=dn[st[k]]||[]).push(m[2])}});
+ var c=CM||new Date(),y=c.getFullYear(),mo=c.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate(),td=today();
+ h+='<div class="row" style="justify-content:space-between"><button class="s" data-cm="-1" aria-label="Mois précédent">‹</button><b>'+c.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</b><button class="s" data-cm="1" aria-label="Mois suivant">›</button></div><div class="cal">';
+ ["L","M","M","J","V","S","D"].forEach(function(d){h+='<span class="h">'+d+'</span>'});
+ for(var i=0;i<first;i++)h+='<span></span>';
+ for(var d=1;d<=nd;d++){var key=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),ok=dn[key];
+  h+='<span class="'+(ok?"ok":"")+(key==td?" td":"")+'"'+(ok?' title="Séance '+ok.join(", ")+'"':"")+'>'+d+(ok?"<br>"+ok.join(""):"")+'</span>'}
+ h+='</div><p class="mu" style="margin-bottom:0">'+n+' séance'+(n>1?"s":"")+' cochée'+(n>1?"s":"")+' sur 36. Coche « Séance faite » en bas du carnet.</p></div>';
+ var pw=[];for(var r=0;r<=12;r++){var v=num(st["m"+r+"_0"]);if(v>0)pw.push([r,v])}
+ h+='<h2>Poids</h2><div class="card">'+(pw.length?'<div class="mu">Poids du corps (kg), du départ (D) à la semaine 12</div>'+chart(pw,"kg",0):'<p class="mu" style="margin:0">Note ton poids dans l’onglet Mesures pour voir la courbe.</p>')+'</div>';
+ h+='<h2>Charge max par semaine</h2>';var any=0;
+ D.seances.forEach(function(se){E[se.id][1].forEach(function(x,ei){var pts=[];
+  for(var w=1;w<=12;w++){var mx=0;for(var si=0;si<6;si++){var v=num(st["w"+w+se.id+ei+"_"+si+"k"]);if(v>mx)mx=v}if(mx>0)pts.push([w,mx])}
+  if(pts.length){any=1;h+='<div class="card"><b>'+esc(x[0])+'</b> <span class="mu">(séance '+se.id+')</span><div class="mu">Charge la plus lourde de la semaine (kg)</div>'+chart(pts,"kg",1)+'</div>'}})});
+ if(!any)h+='<div class="card"><p class="mu" style="margin:0">Note tes charges dans le carnet : une courbe apparaîtra pour chaque exercice.</p></div>';
+ return h;
+}
+function render(){
+ var v=st._v||"c",m=document.getElementById("m");
+ m.innerHTML=v=="c"?carnet():v=="p"?prog():v=="m"?mes():v=="g"?progres():mac();
+ var T=[["c","🏋️","Carnet"],["p","📋","Programme"],["m","📏","Mesures"],["g","📈","Progrès"],["x","🥗","Macros"]],h="";
+ T.forEach(function(t){h+='<button data-v="'+t[0]+'" class="'+(t[0]==v?"on":"")+'"><i>'+t[1]+"</i>"+t[2]+"</button>"});
+ document.getElementById("n").innerHTML=h;
+ if(v=="x")macros();
+ fig();
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-v],[data-s],[data-rt],[data-cm],#bk,#rs,#rst,#maj,#rtx");if(!b)return;
+ if(b.dataset.rt){startRest(+b.dataset.rt);return}
+ if(b.dataset.cm){var c=CM||new Date();CM=new Date(c.getFullYear(),c.getMonth()+(+b.dataset.cm),1);render();return}
+ if(b.id=="maj"){applyUpdate();return}
+ if(b.id=="rtx"){stopRest();return}
+ if(b.id=="rst"){e.preventDefault();try{var r=prompt("Colle ta sauvegarde (texte) :");if(r)restore(r)}catch(x){alert("Sauvegarde invalide")}return}
+ if(b.dataset.v){st._v=b.dataset.v;render();window.scrollTo(0,0)}
+ else if(b.dataset.s){st._s=b.dataset.s;save();render();window.scrollTo(0,0)}
+ else if(b.id=="bk")quickBackup();
+ else if(b.id=="rs")document.getElementById("rsf").click();
+});
+document.addEventListener("change",function(e){if(e.target.id=="wk"){st._w=+e.target.value;save();render();window.scrollTo(0,0)}else if(e.target.id=="gd"){st._g=e.target.value;save();render()}
+ else if(e.target.dataset.done){var k="d"+e.target.dataset.done;if(e.target.checked)st[k]=today();else delete st[k];save();render()}
+ else if(e.target.id=="rsf"){var f=e.target.files[0];e.target.value="";if(!f)return;var fr=new FileReader();fr.onload=function(){restore(fr.result)};fr.onerror=function(){alert("Impossible de lire ce fichier.")};fr.readAsText(f)}});
+/* ---------- Sauvegarde rapide / Restaurer ---------- */
+function stamp(){var d=new Date();return today()+"-"+String(d.getHours()).padStart(2,"0")+"h"+String(d.getMinutes()).padStart(2,"0")}
+function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1)}
+function saveFile(name,data){try{var u=URL.createObjectURL(new Blob([data],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){alert("Sauvegarde impossible sur cet appareil.")}}
+function quickBackup(){ // iPhone : menu Partager › Enregistrer dans Fichiers ; ailleurs : téléchargement
+ var name="Recomp12-sauvegarde-"+stamp()+".json",data=JSON.stringify({app:"recomp12",version:APP_VERSION,date:new Date().toISOString(),donnees:st}),f=null;
+ try{f=new File([data],name,{type:"application/json"})}catch(e){}
+ if(f&&isIOS()&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(function(e){if(e.name!="AbortError")saveFile(name,data)});
+ saveFile(name,data);return new Promise(function(r){setTimeout(r,1000)}); // laisse le téléchargement partir avant un rechargement
+}
+function restore(txt){
+ var o;try{o=JSON.parse(txt)}catch(e){alert("Ce fichier n’est pas une sauvegarde RECOMP 12.");return}
+ if(o&&o.app=="recomp12")o=o.donnees; // sinon : ancienne sauvegarde copiée (les données seules)
+ o=sane(o);if(!o){alert("Ce fichier n’est pas une sauvegarde RECOMP 12.");return}
+ if(!confirm("Remplacer les données de cet appareil par cette sauvegarde ?\nLes données actuelles sont gardées en copie de secours sur cet appareil."))return;
+ try{localStorage.setItem("r12-avant-restauration",JSON.stringify(st))}catch(e){}
+ st=o;save();render();alert("Sauvegarde restaurée ✓");
+}
+/* ---------- Chrono de repos ---------- */
+var RT=null,AC=null;
+function beep(){try{[0,.35,.7].forEach(function(t){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.5,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.25);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.3)})}catch(e){}}
+function startRest(s){
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){} // le son doit être autorisé par un appui (iPhone)
+ stopRest();RT={end:Date.now()+s*1000,tot:s};RT.it=setInterval(tickRest,250);tickRest();
+}
+function stopRest(){if(RT){clearInterval(RT.it);clearTimeout(RT.it)}RT=null;var b=document.getElementById("rt");b.className="";b.innerHTML=""}
+function tickRest(){
+ var b=document.getElementById("rt"),l=Math.max(0,Math.ceil((RT.end-Date.now())/1000));
+ if(l>0){b.className="on";b.innerHTML='<b>'+Math.floor(l/60)+":"+String(l%60).padStart(2,"0")+'</b><span class="bar"><i style="width:'+(100*l/RT.tot)+'%"></i></span><button id="rtx">Arrêter</button>';return}
+ if(RT.done)return;RT.done=1;clearInterval(RT.it);beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ b.className="on fin";b.innerHTML='<b>0:00</b><span style="flex:1;font-weight:700">C’est reparti, série suivante !</span><button id="rtx">OK</button>';
+ RT.it=setTimeout(function(){if(RT&&RT.end<=Date.now())stopRest()},8000);
+}
+/* ---------- Mises à jour (bouton MAJ, comme l'appli Patrimoine) ---------- */
+var NV=null,UPD=false;
+function isNewer(a,b){var x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(var i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);return false}
+function showMaj(){var m=document.getElementById("maj");m.className="maj"+(NV?" on":"");m.disabled=!NV;m.innerHTML="MAJ"+(NV?"<small>v"+esc(NV)+"</small>":"");m.setAttribute("aria-label",NV?"Installer la version "+NV:"Application à jour")}
+function checkUpdate(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(o){if(o&&o.version&&isNewer(o.version,APP_VERSION)&&o.version!==NV){NV=String(o.version);showMaj()}}).catch(function(){})}catch(e){}} // hors connexion : on réessaiera
+function applyUpdate(){
+ if(!NV||UPD)return;UPD=true;document.getElementById("maj").textContent="…";
+ save();try{localStorage.setItem("r12-avant-maj",JSON.stringify(st))}catch(e){} // copie de sécurité sur l'appareil
+ var p=Promise.resolve(quickBackup()).catch(function(){}).then(function(){return window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):null});
+ p.catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration()}).then(function(r){return r&&r.update()}).catch(function(){}).then(function(){location.replace(location.pathname+"?v="+encodeURIComponent(NV))});
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate();if(RT)tickRest()}});
+document.addEventListener("input",function(e){var k=e.target.dataset.k;if(k){st[k]=e.target.value;save();if(/^m(w|age|cm|sx|act)$/.test(k))macros()}});
+var POSES={"_aide":"Poses clés de Léo et Mia, lues par src/figure.js. Unités : scène 100 de large, sol à y=0 (taille de Léo = 96). Angles : 0 haut, 90 devant, 180 bas, 270 derrière. kf = poses clés (chacune complète la première). hip = position du bassin, t = buste, tc = enroulement du haut du dos, n = tête (absolu) ou nr (relatif au buste). L/L2 = jambe proche/éloignée, A/A2 = bras proche/éloigné : angles (th, sh, ft / ua, fa, ha) ou cible (ik = point fixe, ikt = [devant, haut] par rapport à l'épaule, ikj = [articulation, dx, dy]) ; k = raccourci de perspective ; wrist = la cible est le poignet ; hand = fist | flat. seq = [pose, pause (s), durée du mouvement vers la suivante (s)] en boucle. peak = pose « arrivée » du guide.","A1":{"kf":[{"hip":[44.5,50.4],"t":4,"n":2,"L":{"ik":[46,3.7]},"A":{"ikt":[8.5,-6.5],"bend":-1}},{"hip":[39.5,40.5],"t":18,"n":8},{"hip":[33.5,29.5],"t":36,"n":18}],"seq":[[0,0.6,1.1],[1,0,0.9],[2,0.5,0.6],[1,0,0.6]],"peak":2,"props":[{"t":"db","at":"hand","mode":"v","r":3.4}]},"A2":{"kf":[{"hip":[64,30.8],"t":270,"n":270,"L":{"ik":[85,3.7]},"A":{"ikt":[6.5,-4],"k":0.78,"bend":-1}},{"A":{"ikt":[19,-3],"k":0.9}},{"A":{"ikt":[32.5,-1.5],"k":1}}],"seq":[[2,0.3,1.2],[1,0,0.8],[0,0.4,0.5],[1,0,0.5]],"peak":2,"props":[{"t":"bench","x0":12,"x1":70,"y":24,"legs":[20,62]},{"t":"db","at":"hand"},{"t":"db","at":"hand2"}],"hairY":25.6},"A3":{"kf":[{"hip":[27,23.5],"t":20,"n":12,"L":{"ik":[70,16],"ft":20},"A":{"ik":[64,33],"bend":-1}},{"t":4,"n":2,"A":{"ik":[52,35]}},{"t":-4,"n":-4,"A":{"ik":[40,36]}}],"seq":[[0,0.3,0.6],[1,0,0.4],[2,0.5,1.2],[1,0,0.8]],"peak":2,"props":[{"t":"bench","x0":8,"x1":40,"y":17,"legs":[14,34]},{"t":"pad","p":[75.5,4,80,28],"th":-3},{"t":"post","p":[80,2,92,2],"w":2},{"t":"pulley","at":[88,12],"from":[88,2],"r":2.4},{"t":"cable","from":[88,14.4],"to":"hand"},{"t":"handle","at":"hand","kind":"v"}]},"A4":{"kf":[{"hip":[38,26.5],"t":354,"n":0,"L":{"ik":[60,3.7]},"A":{"ua":139,"k":0.23,"fa":12}},{"A":{"ua":15,"k":0.59,"fa":2}},{"A":{"ua":6,"k":0.99,"fa":3}}],"seq":[[2,0.3,1.2],[1,0,0.8],[0,0.4,0.5],[1,0,0.5]],"peak":2,"props":[{"t":"post","p":[34,0.6,34,17],"w":2.2},{"t":"post","p":[27,0.6,43,0.6],"w":1.4},{"t":"post","p":[30,17,25,60],"w":1.8},{"t":"pad","p":[28,20.3,48,20.3],"th":4},{"t":"pad","p":[27.6,21,22.3,70],"th":-4.2},{"t":"db","at":"hand","o":[-2.0,-1.3]},{"t":"db","at":"hand2","o":[-2.0,-1.3]}]},"A5":{"kf":[{"hip":[47,50.4],"t":8,"n":4,"L":{"ik":[48,3.7]},"A":{"ua":174,"fa":58}},{"A":{"fa":118}},{"A":{"fa":176}}],"seq":[[0,0.3,0.6],[1,0,0.5],[2,0.4,1.2],[1,0,0.8]],"peak":2,"props":[{"t":"tower","x":84,"w":12,"y1":100},{"t":"pulley","at":[80,94],"from":[84,94],"r":2.6},{"t":"cable","from":[78.5,92.5],"to":"hand"},{"t":"handle","at":"hand","kind":"bar"}]},"A6":{"kf":[{"hip":[52.6,15.6],"t":79.7,"n":82,"L":{"th":259.7,"sh":259.7,"ft":185},"A":{"ua":180,"fa":90,"ha":90}}],"seq":[[0,1,0]],"peak":0,"props":[{"t":"mat","x0":2,"x1":98}]},"B1":{"kf":[{"hip":[43,50.4],"t":3,"n":2,"L":{"ik":[44,3.7]},"A":{"ua":178,"fa":178}},{"hip":[37.5,49],"t":38,"n":34,"A":{"ua":188,"fa":186}},{"hip":[31,46.5],"t":73,"n":66,"A":{"ua":198,"fa":194}}],"seq":[[0,0.4,1.0],[1,0,1.0],[2,0.4,0.6],[1,0,0.6]],"peak":2,"props":[{"t":"db","at":"hand"},{"t":"db","at":"hand2"}]},"B2":{"kf":[{"hip":[34,27.5],"t":350,"n":352,"L":{"ik":[58,3.7]},"A":{"ik":[41,88],"bend":-1}},{"A":{"ik":[44,72]}},{"t":344,"n":350,"A":{"ikt":[10,1.5]}}],"seq":[[0,0.3,0.6],[1,0,0.4],[2,0.4,1.2],[1,0,0.8]],"peak":2,"props":[{"t":"tower","x":82,"w":12,"y1":104},{"t":"post","p":[82,101,52,101],"w":2},{"t":"pulley","at":[50,99],"from":[50,101],"r":2.2},{"t":"post","p":[30,0.6,30,19],"w":2.2},{"t":"post","p":[23,0.6,40,0.6],"w":1.4},{"t":"pad","p":[20,21,44,21],"th":4},{"t":"roller","at":[47,36.5],"from":[72,36.5],"r":2.8,"layer":"front"},{"t":"cable","from":[50,96.8],"to":"hand"},{"t":"handle","at":"hand","kind":"bar"}]},"B3":{"kf":[{"hip":[62,29],"t":300,"n":300,"L":{"ik":[86,3.7]},"A":{"ikt":[6.3,-1],"k":0.78,"bend":-1}},{"A":{"ikt":[18,6],"k":0.9}},{"A":{"ikt":[29.6,14.8],"k":1}}],"seq":[[2,0.3,1.2],[1,0,0.8],[0,0.4,0.5],[1,0,0.5]],"peak":2,"props":[{"t":"post","p":[64,0.6,64,20],"w":2.2},{"t":"post","p":[56,0.6,72,0.6],"w":1.4},{"t":"post","p":[62,18,36,30],"w":1.8},{"t":"post","p":[36,30,34,0.6],"w":1.8},{"t":"pad","p":[57,22,74,22],"th":4},{"t":"pad","p":[57.5,23.5,22,44],"th":-4.2},{"t":"db","at":"hand"},{"t":"db","at":"hand2"}]},"B4":{"kf":[{"hip":[66.5,50.4],"t":3,"n":2,"L":{"ik":[68,3.7]},"L2":{"ik":[68.6,4.2],"ft":90},"A":{"ua":180,"fa":180}},{"hip":[61,48.5],"L2":{"ik":[46,10],"ft":100}},{"hip":[52,45],"t":6,"L2":{"ik":[23,9],"ft":118}},{"hip":[46.5,28.5],"t":8,"n":5,"L2":{"ik":[21,9],"ft":118}}],"seq":[[0,0.4,0.5],[1,0,0.5],[2,0,1.2],[3,0.4,0.8],[2,0,0.5],[1,0,0.5]],"peak":3,"props":[{"t":"db","at":"hand","o":[0.6,-1.5]},{"t":"db","at":"hand2","o":[0.6,-1.5]}]},"B5":{"kf":[{"hip":[47,50.4],"t":2,"n":2,"L":{"ik":[48,3.7]},"A":{"ua":176,"fa":176}},{"A":{"fa":95}},{"A":{"ua":172,"fa":28}}],"seq":[[0,0.3,0.6],[1,0,0.4],[2,0.4,1.2],[1,0,0.8]],"peak":2,"props":[{"t":"db","at":"hand"},{"t":"db","at":"hand2"}]},"B6":{"kf":[{"hip":[60,7.6],"t":270,"tc":0,"nr":0,"L":{"ik":[80,3.7]},"A":{"rel":true,"ua":158,"fa":20,"k":0.7,"kf":0.4}},{"tc":32,"nr":12}],"seq":[[0,0.4,0.9],[1,0.5,1.5]],"peak":1,"props":[{"t":"mat","x0":4,"x1":96}]},"C1":{"kf":[{"hip":[37,30],"t":316,"n":330,"L":{"ik":[63,45],"ft":315},"A":{"ik":[41,26.5],"bend":-1}},{"L":{"ik":[72.5,54.5],"ft":315}}],"seq":[[0,0.4,1.0],[1,0.3,2.0]],"peak":1,"props":[{"t":"post","p":[45,6,93,54],"w":2.4},{"t":"post","p":[45,6,45,0.6],"w":2.4},{"t":"post","p":[32,0.6,32,19],"w":2.4},{"t":"post","p":[24,0.6,58,0.6],"w":1.6},{"t":"pad","p":[27,21.5,46,19.5],"th":4},{"t":"pad","p":[27.5,23,7,45],"th":-4.4},{"t":"post","p":[41,26.5,41,21],"w":1.4},{"t":"sled"}]},"C2":{"kf":[{"hip":[55,24.7],"t":68.8,"n":76,"L":{"ik":[11.1,7.7],"ft":185,"bend":1},"A":{"ik":[80,2.4],"wrist":true,"plant":true,"hand":"flat","ha":90,"bend":-1}},{"hip":[56.6,17.2],"t":78.3,"n":84},{"hip":[58.1,9.9],"t":87.4,"n":92}],"seq":[[0,0.3,1.2],[1,0,0.8],[2,0.3,0.5],[1,0,0.5]],"peak":2,"props":[{"t":"mat","x0":2,"x1":98}]},"C3":{"kf":[{"hip":[38,50],"t":76,"n":84,"L":{"ik":[36,3.7]},"L2":{"ik":[47,4.3]},"A":{"ua":180,"fa":180},"A2":{"ik":[70.5,27],"wrist":true,"plant":true,"hand":"flat","ha":90,"bend":-1}},{"A":{"ua":214,"fa":180}},{"A":{"ua":252,"fa":182}}],"seq":[[0,0.3,0.6],[1,0,0.4],[2,0.4,1.2],[1,0,0.8]],"peak":2,"props":[{"t":"bench","x0":62,"x1":96,"y":24.5,"legs":[68,90]},{"t":"db","at":"hand"}]},"C4":{"kf":[{"hip":[50,12.5],"t":305,"nr":18,"L":{"ik":[78.3,3.7]},"A":{"ikj":["plateC",0,0],"bend":-1}},{"hip":[53.5,20.5],"t":287,"nr":22},{"hip":[55,27.5],"t":270,"nr":26}],"seq":[[0,0.3,0.6],[1,0,0.5],[2,0.6,1.0],[1,0,0.8]],"peak":2,"props":[{"t":"post","p":[23,16,23,0.6],"w":2.4},{"t":"post","p":[17,0.6,29,0.6],"w":1.4},{"t":"pad","p":[15,21,31,21],"th":5},{"t":"plate","off":[7.5,0],"r":11}]},"C5":{"view":"front","kf":[{"hip":[50,50.4],"t":0,"n":0,"L":{"ik":[55.8,3.7],"bend":1},"A":{"ua":172,"fa":176}},{"A":{"ua":128,"fa":132}},{"A":{"ua":88,"fa":96}}],"seq":[[0,0.3,0.6],[1,0,0.4],[2,0.4,1.2],[1,0,0.8]],"peak":2,"props":[{"t":"db","at":"hand","r":2.6,"o":[0,0]},{"t":"db","at":"hand2","r":2.6,"o":[0,0]}]},"C6":{"view":"front","kf":[{"hip":[50,22],"t":75,"n":68,"L":{"th":255,"sh":255},"L2":{"th":248,"sh":248},"A":{"ik":[80,2.4],"wrist":true,"plant":true,"kf":0.22,"bend":1},"A2":{"ikj":["hipL",1,2],"bend":-1}}],"seq":[[0,1,0]],"peak":0,"props":[{"t":"mat","x0":2,"x1":98}]}};
+/*FIG*/
+/* RECOMP 12 : Léo et Mia, dessin vectoriel généré par code.
+   Un seul moteur pour le guide PDF (appelé par src/illus.py via node) et pour l'appli (injecté dans app/index.html).
+   Scène : 100 unités de large, sol à y = 0, y vers le haut.
+   Angles absolus : 0 = vers le haut, 90 = devant (droite), 180 = vers le bas, 270 = derrière.
+   Les poses clés sont dans data/poses.json (voir la clé "_aide"). */
+(function (root) {
+'use strict';
+var R = Math.PI / 180;
+function dir(a) { return [Math.sin(a * R), Math.cos(a * R)]; }
+function add(p, v, k) { if (k == null) k = 1; return [p[0] + v[0] * k, p[1] + v[1] * k]; }
+function sub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+function unit(v) { var l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; }
+function ccw(v) { return [-v[1], v[0]]; }
+function cw(v) { return [v[1], -v[0]]; }
+function dot(a, b) { return a[0] * b[0] + a[1] * b[1]; }
+function rotv(v, a) { var c = Math.cos(a * R), s = Math.sin(a * R); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]; }
+function mid(a, b, t) { if (t == null) t = 0.5; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function lerpA(a, b, t) { var d = ((b - a) % 360 + 540) % 360 - 180; return a + d * t; }
+
+// ---------- couleurs ----------
+function hx(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+function rgb(a) { return '#' + a.map(function (x) { x = clamp(Math.round(x), 0, 255); return (x < 16 ? '0' : '') + x.toString(16); }).join(''); }
+function shade(c, k) { return rgb(hx(c).map(function (x) { return x * k; })); }
+function mix(a, b, t) { var p = hx(a), q = hx(b); return rgb(p.map(function (x, i) { return x + (q[i] - x) * t; })); }
+
+// ---------- proportions (taille debout de Léo = 96 unités, tête = 1/7,5) ----------
+var S = 96;
+var LEN = {to: 0.30 * S, th: 0.245 * S, sh: 0.246 * S, ua: 0.186 * S, fa: 0.146 * S, nk: 0.098 * S, grip: 2.6};
+var LIGHT = unit([-0.45, 0.9]);
+var COL = {
+  h: {skin: '#D9A27C', hair: '#2A1B12', lip: '#9A5A45', top: '#1E3A8A', bot: '#374151', acc: '#1E3A8A', scale: 1, shw: 9.0, hipw: 5.0, head: 7.0, foot: 1},
+  f: {skin: '#B3775A', hair: '#2B1914', lip: '#7C3B2C', top: '#EA580C', bot: '#1F2937', acc: '#EA580C', scale: 0.955, shw: 7.6, hipw: 5.4, head: 6.8, foot: 0.94}
+};
+var EQ = {pad: '#334155', metal: '#A9B6C6', metalD: '#64748B', iron: '#2B323C', cable: '#1F2937', frame: '#CBD5E1'};
+// profils de largeur [t le long du segment, côté avant, côté arrière] ; « f… » = vue de face [t, extérieur, intérieur]
+var PROF = {
+  h: {
+    torso: [[-0.15, 4.2, 4.8], [-0.03, 5.4, 6.9], [0.1, 5.6, 6.6], [0.3, 5.4, 4.6], [0.5, 5.8, 4.9], [0.7, 7.1, 6.1], [0.86, 6.6, 6.2], [0.97, 5.0, 5.4], [1.04, 3.4, 3.9]],
+    thigh: [[-0.08, 5.8, 5.6], [0.05, 6.2, 6.6], [0.3, 5.7, 5.1], [0.6, 4.9, 4.2], [0.85, 4.0, 3.4], [1.0, 3.5, 3.2]],
+    shank: [[0, 3.3, 3.2], [0.12, 2.9, 4.0], [0.3, 2.6, 4.3], [0.55, 2.3, 3.0], [0.8, 1.9, 2.0], [1.0, 1.7, 1.8]],
+    uarm: [[-0.05, 3.9, 4.1], [0.12, 4.3, 4.2], [0.3, 3.5, 3.4], [0.5, 3.3, 3.3], [0.8, 2.6, 2.6], [1.0, 2.2, 2.3]],
+    farm: [[0, 2.3, 2.3], [0.22, 2.7, 2.4], [0.55, 2.1, 1.9], [0.85, 1.6, 1.5], [1.0, 1.4, 1.35]],
+    neck: [[0, 3.0, 3.2], [1, 2.6, 2.7]],
+    ftorso: [[-0.1, 5.0, 5.0], [0, 8.6, 8.6], [0.15, 8.6, 8.6], [0.3, 7.9, 7.9], [0.55, 8.8, 8.8], [0.75, 10.4, 10.4], [0.9, 10.2, 10.2], [0.99, 7.4, 7.4], [1.04, 3.8, 3.8]],
+    fthigh: [[-0.05, 3.9, 5.4], [0.25, 5.6, 4.4], [0.6, 4.6, 3.6], [0.9, 3.6, 3.0], [1, 3.4, 3.0]],
+    fshank: [[0, 3.2, 3.0], [0.25, 3.9, 3.4], [0.6, 2.8, 2.5], [1, 1.8, 1.7]],
+    fuarm: [[-0.05, 3.0, 2.6], [0.2, 3.7, 2.9], [0.6, 3.0, 2.8], [1, 2.3, 2.2]]
+  },
+  f: {
+    torso: [[-0.15, 4.0, 5.0], [-0.03, 5.0, 7.2], [0.1, 5.1, 6.8], [0.3, 4.6, 4.2], [0.5, 4.9, 4.3], [0.68, 6.3, 5.1], [0.8, 6.0, 5.2], [0.97, 4.3, 4.6], [1.04, 2.9, 3.4]],
+    thigh: [[-0.08, 5.4, 5.6], [0.05, 5.8, 6.4], [0.3, 5.2, 4.8], [0.6, 4.4, 3.8], [0.85, 3.5, 3.0], [1.0, 3.1, 2.9]],
+    shank: [[0, 3.0, 2.9], [0.12, 2.6, 3.5], [0.3, 2.3, 3.8], [0.55, 2.0, 2.7], [0.8, 1.6, 1.7], [1.0, 1.45, 1.55]],
+    uarm: [[-0.05, 3.2, 3.3], [0.12, 3.4, 3.3], [0.3, 2.8, 2.8], [0.5, 2.6, 2.7], [0.8, 2.1, 2.1], [1.0, 1.8, 1.9]],
+    farm: [[0, 1.9, 1.9], [0.22, 2.2, 2.0], [0.55, 1.7, 1.6], [0.85, 1.3, 1.25], [1.0, 1.15, 1.1]],
+    neck: [[0, 2.4, 2.6], [1, 2.1, 2.2]],
+    ftorso: [[-0.1, 5.2, 5.2], [0, 9.2, 9.2], [0.15, 9.0, 9.0], [0.3, 7.0, 7.0], [0.55, 7.3, 7.3], [0.75, 8.4, 8.4], [0.9, 8.4, 8.4], [0.99, 6.2, 6.2], [1.04, 3.2, 3.2]],
+    fthigh: [[-0.05, 4.1, 5.6], [0.25, 5.4, 4.2], [0.6, 4.3, 3.4], [0.9, 3.2, 2.8], [1, 3.0, 2.8]],
+    fshank: [[0, 2.9, 2.7], [0.25, 3.4, 3.0], [0.6, 2.5, 2.2], [1, 1.6, 1.5]],
+    fuarm: [[-0.05, 2.9, 2.3], [0.2, 3.0, 2.4], [0.6, 2.5, 2.3], [1, 1.9, 1.8]]
+  }
+};
+
+// ---------- sortie : liste de tracés {d, f (remplissage), a (opacité), s (contour), w} ----------
+var OUT, TX = 1, HAIRY = 1.2; // HAIRY : surface où repose la queue de cheval (sol ou banc)
+function f2(n) { return Math.round(n * 100) / 100; }
+function pt(p) { return f2(50 + (p[0] - 50) * TX) + ' ' + f2(p[1] * TX); }
+function emit(d, fill, a, stroke, w) { OUT.push({d: d, f: fill || null, a: a == null ? 1 : a, s: stroke || null, w: stroke ? f2(w * TX * 100) / 100 : 0}); }
+function fillP(d, c, a, line) { emit(d, c, a, line ? shade(c, 0.55) : null, line ? 0.3 : 0); }
+function strokeP(d, c, w, a) { emit(d, null, a, c, w); }
+function spline(pts, closed) { // Catmull-Rom -> Bézier
+  var n = pts.length, d = 'M' + pt(pts[0]), last = closed ? n : n - 1;
+  for (var i = 0; i < last; i++) {
+    var p0 = pts[closed ? (i - 1 + n) % n : Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[closed ? (i + 2) % n : Math.min(i + 2, n - 1)];
+    d += 'C' + pt([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' + pt([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + pt(p2);
+  }
+  return d + (closed ? 'Z' : '');
+}
+function poly(pts, closed) { var d = 'M' + pt(pts[0]); for (var i = 1; i < pts.length; i++) d += 'L' + pt(pts[i]); return d + (closed ? 'Z' : ''); }
+function ell(c, rx, ry, ang) { var p = [], u = dir(ang || 0); for (var i = 0; i < 12; i++) { var a = i * 30 * R; p.push(add(add(c, cw(u), rx * Math.cos(a)), u, ry * Math.sin(a))); } return spline(p, true); }
+function circ(c, r) { return ell(c, r, r); }
+function rrect(x0, y0, x1, y1, r) { return poly([[x0 + r, y0], [x1 - r, y0], [x1, y0 + r], [x1, y1 - r], [x1 - r, y1], [x0 + r, y1], [x0, y1 - r], [x0, y0 + r]], true); }
+
+// ---------- formes de muscles ----------
+function prof(k, t, col) { // Hermite lissé entre les points de contrôle
+  var n = k.length, i;
+  if (t <= k[0][0]) return k[0][col];
+  if (t >= k[n - 1][0]) return k[n - 1][col];
+  for (i = 0; i < n - 2 && t > k[i + 1][0]; i++);
+  var t0 = k[i][0], t1 = k[i + 1][0], h = t1 - t0, u = (t - t0) / h;
+  function m(j) { var a = k[Math.max(j - 1, 0)], b = k[Math.min(j + 1, n - 1)]; return (b[col] - a[col]) / ((b[0] - a[0]) || 1) * h; }
+  var u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * k[i][col] + (u3 - 2 * u2 + u) * m(i) + (-2 * u3 + 3 * u2) * k[i + 1][col] + (u3 - u2) * m(i + 1);
+}
+function seg(a, b) { var v = sub(b, a), tg = unit(v); return function (t) { return [add(a, v, t), tg]; }; }
+function bez(p0, p1, p2) {
+  return function (t) {
+    if (t < 0) { var a = unit(sub(p1, p0)); return [add(p0, a, t * dist(p0, p1) * 2), a]; }
+    if (t > 1) { var b = unit(sub(p2, p1)); return [add(p2, b, (t - 1) * dist(p1, p2) * 2), b]; }
+    var u = 1 - t;
+    return [[u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1]],
+      unit([u * (p1[0] - p0[0]) + t * (p2[0] - p1[0]), u * (p1[1] - p0[1]) + t * (p2[1] - p1[1])])];
+  };
+}
+function nrm(tg, side) { return side > 0 ? ccw(tg) : cw(tg); }
+function outline(C, K, side, o) {
+  var t0 = o.t0 != null ? o.t0 : K[0][0], t1 = o.t1 != null ? o.t1 : K[K.length - 1][0], gr = o.grow || 0, N = 12, A = [], B = [], M = [];
+  for (var i = 0; i <= N; i++) {
+    var t = t0 + (t1 - t0) * i / N, c = C(t), n = nrm(c[1], side), a = prof(K, t, 1) * (o.sx || 1) + gr, p = prof(K, t, 2) * (o.sx || 1) + gr;
+    A.push(add(c[0], n, a)); B.push(add(c[0], n, -p)); M.push([c[0], n, a, p, c[1]]);
+  }
+  return {A: A, B: B, M: M};
+}
+function cap(pts, from, to, tg, e, end) {
+  var ctr = mid(from, to), r = dist(from, to) / 2, n = unit(sub(from, to));
+  for (var k = 1; k < 6; k++) { var th = k * 30 * R; pts.push(add(add(ctr, n, r * Math.cos(th)), tg, (end ? 1 : -1) * r * e * Math.sin(th))); }
+}
+function shapePts(ol, o) {
+  var N = ol.A.length - 1, pts = ol.A.slice();
+  if (o.capE === 'flat') pts.push(mid(ol.A[N], ol.B[N], 0.33), mid(ol.A[N], ol.B[N], 0.67)); else cap(pts, ol.A[N], ol.B[N], ol.M[N][4], o.eE || 0.85, true);
+  pts = pts.concat(ol.B.slice().reverse());
+  if (o.capS === 'flat') pts.push(mid(ol.B[0], ol.A[0], 0.33), mid(ol.B[0], ol.A[0], 0.67)); else cap(pts, ol.B[0], ol.A[0], ol.M[0][4], o.eS || 0.85, false);
+  return pts;
+}
+function strips(ol, o) { // ombre douce côté opposé à la lumière, reflet côté éclairé
+  var m0 = ol.M[6], antLit = dot(m0[1], LIGHT) >= 0, sh = [], shIn = [], sh2 = [], hi = [], hiIn = [];
+  for (var i = 1; i < ol.M.length - 1; i++) {
+    var m = ol.M[i], s = antLit ? -1 : 1, wS = antLit ? m[3] : m[2], wL = antLit ? m[2] : m[3];
+    sh.push(add(m[0], m[1], s * wS * 0.97)); shIn.push(add(m[0], m[1], s * wS * 0.2)); sh2.push(add(m[0], m[1], s * wS * 0.6));
+    hi.push(add(m[0], m[1], -s * wL * 0.75)); hiIn.push(add(m[0], m[1], -s * wL * 0.3));
+  }
+  // deux couches superposées = dégradé doux
+  fillP(spline(sh.concat(shIn.reverse()), true), '#000000', (o.sa || 0.16) * 0.5);
+  fillP(spline(sh.concat(sh2.reverse()), true), '#000000', (o.sa || 0.16) * 0.6);
+  fillP(spline(hi.concat(hiIn.reverse()), true), '#FFFFFF', o.ha || 0.1);
+}
+function part(C, K, side, col, o) {
+  o = o || {};
+  var ol = outline(C, K, side, o);
+  fillP(spline(shapePts(ol, o), true), col, 1, o.line !== false);
+  if (o.shade !== false) strips(ol, o);
+  return ol;
+}
+function detail(ol, side, frac, i0, i1, a) { // trait de relief musculaire
+  var pts = [];
+  for (var i = i0; i <= i1; i++) { var m = ol.M[i]; pts.push(add(m[0], m[1], side * (side > 0 ? m[2] : m[3]) * frac)); }
+  strokeP(spline(pts, false), '#000000', 0.3, a || 0.2);
+}
+function fold(ol, side, i, a) { // plis du tissu au creux d'une articulation
+  for (var k = 0; k < 2; k++) {
+    var m = ol.M[i - k * 2], w = side > 0 ? m[2] : m[3];
+    strokeP(spline([add(m[0], m[1], side * w * 0.95), add(add(m[0], m[1], side * w * 0.6), m[4], 0.7), add(m[0], m[1], side * w * 0.25)], false), '#000000', 0.28, a || 0.28);
+  }
+}
+
+// ---------- squelette ----------
+function ik2(a, target, l1, l2, bend) {
+  var v = sub(target, a), d = clamp(Math.hypot(v[0], v[1]), Math.abs(l1 - l2) + 0.01, l1 + l2 - 0.001), u = unit(v);
+  var A = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) / R, m = add(a, rotv(u, bend * A), l1);
+  return [m, add(m, unit(sub(target, m)), l2)];
+}
+function target(J, s, sho) {
+  if (s.ik) return s.ik;
+  if (s.ikt) return add(add(sho, J.ant, s.ikt[0]), J.tg, s.ikt[1]);
+  if (s.ikj) return add(J[s.ikj[0]], [s.ikj[1], s.ikj[2]]);
+  return null;
+}
+function leg(J, s, hipJ, off) {
+  var o = {hip: hipJ}, tg = target(J, s);
+  if (tg) {
+    tg = add(tg, off); var r = ik2(hipJ, tg, LEN.th, LEN.sh, s.bend == null ? 1 : s.bend);
+    o.knee = r[0]; o.ank = r[1]; J.err = Math.max(J.err, dist(r[1], tg));
+  } else {
+    o.knee = add(hipJ, dir(s.th == null ? 180 : s.th), LEN.th); o.ank = add(o.knee, dir(s.sh == null ? 180 : s.sh), LEN.sh);
+  }
+  o.ft = s.ft == null ? 90 : s.ft;
+  return o;
+}
+function arm(J, s, sho, q, off) {
+  var o = {sho: sho}, k = s.k == null ? 1 : s.k, lu = LEN.ua * k, lf = LEN.fa * (s.kf == null ? 1 : s.kf);
+  var rel = s.rel ? (q.t || 0) + (q.tc || 0) : 0, tg = target(J, s, sho), flat = s.hand === 'flat';
+  if (tg) {
+    tg = add(tg, off); var b = s.bend == null ? -1 : s.bend, r;
+    if (s.wrist) { r = ik2(sho, tg, lu, lf, b); o.el = r[0]; o.wr = r[1]; }
+    else { r = ik2(sho, tg, lu, lf + LEN.grip, b); o.el = r[0]; o.wr = add(o.el, unit(sub(r[1], r[0])), lf); }
+    if (s.plant) J.err = Math.max(J.err, dist(r[1], tg));
+  } else {
+    o.el = add(sho, dir((s.ua == null ? 180 : s.ua) + rel), lu); o.wr = add(o.el, dir((s.fa == null ? 180 : s.fa) + rel), lf);
+  }
+  o.hd = s.ha != null ? dir(s.ha + rel) : unit(sub(o.wr, o.el));
+  o.hand = add(o.wr, o.hd, flat ? 3.4 : LEN.grip);
+  o.type = s.hand || 'fist';
+  return o;
+}
+function mirror(s, x0) {
+  var o = {}, k;
+  for (k in s) o[k] = s[k];
+  ['ua', 'fa', 'ha', 'th', 'sh'].forEach(function (a) { if (o[a] != null) o[a] = 360 - o[a]; });
+  if (o.ik) o.ik = [2 * x0 - o.ik[0], o.ik[1]];
+  if (o.bend != null) o.bend = -o.bend; else o.bend = o.ik || o.ikt ? 1 : null;
+  return o;
+}
+function solve(g, q) {
+  var c = COL[g], J = {err: 0}, front = q.view === 'front', t = q.t || 0, tc = q.tc || 0, hip = q.hip;
+  var p1 = add(hip, dir(t), LEN.to / 2), p2 = add(p1, dir(t + tc), LEN.to / 2);
+  J.spine = bez(hip, p1, p2); J.tg = dir(t + tc); J.ant = cw(J.tg); J.hip = hip;
+  J.sho = J.spine(0.93)[0]; J.neck = J.spine(1)[0];
+  J.u = dir(q.n != null ? q.n : t + tc + (q.nr || 0));
+  J.head = add(add(J.neck, J.u, LEN.nk), cw(J.u), front ? 0 : 0.8);
+  var far = [0.7, 0.6], none = [0, 0];
+  if (front) {
+    var sh = cw(J.spine(0)[1]), ss = cw(J.tg);
+    J.hipR = add(hip, sh, c.hipw); J.hipL = add(hip, sh, -c.hipw); var sf = J.spine(0.88)[0]; J.shoR = add(sf, ss, c.shw); J.shoL = add(sf, ss, -c.shw);
+  } else { J.hipR = hip; J.hipL = add(hip, far); J.shoR = J.sho; J.shoL = add(J.sho, far); }
+  var L1 = q.L || {}, A1 = q.A || {};
+  var L2 = q.L2 || (front ? mirror(L1, hip[0]) : L1), A2 = q.A2 || (front ? mirror(A1, hip[0]) : A1);
+  var o2 = front || q.L2 ? none : far, a2 = front || q.A2 ? none : far;
+  J.plateC = add(hip, J.ant, 7.5); // barre du hip thrust, posée sur le pli de la hanche
+  J.leg = leg(J, L1, J.hipR, none); J.leg2 = leg(J, L2, J.hipL, o2);
+  J.arm = arm(J, A1, J.shoR, q, none); J.arm2 = arm(J, A2, J.shoL, q, a2);
+  J.hand = J.arm.hand; J.hand2 = J.arm2.hand; J.ank = J.leg.ank; J.ank2 = J.leg2.ank; J.knee = J.leg.knee; J.knee2 = J.leg2.knee;
+  return J;
+}
+
+// ---------- corps : vue de profil ----------
+function shoeSide(g, ank, ft, dim) {
+  var c = COL[g], k = c.foot, f = dir(ft), up = ccw(f);
+  function W(x, y) { return add(add(ank, f, x * k), up, y); }
+  fillP(spline([W(-4.1, -2.2), W(11.3, -2.4), W(11.4, -3.3), W(10.6, -3.8), W(-3.6, -3.8), W(-4.3, -3.2)], true), shade('#D5DCE5', dim), 1, true);
+  fillP(spline([W(-4.0, -2.5), W(-4.2, -0.4), W(-3.5, 1.9), W(-1.0, 2.6), W(1.3, 1.9), W(3.9, 0.9), W(7.0, -0.4), W(10.0, -1.4), W(11.2, -2.5)], true), shade('#F8FAFC', dim), 1, true);
+  strokeP(spline([W(-3.7, -1.0), W(0.5, -1.2), W(4.5, -1.9), W(7.5, -2.3)], false), shade(c.acc, dim), 0.9, 1);
+  for (var i = 0; i < 3; i++) strokeP(poly([W(1.2 + i * 1.5, 1.6 - i * 0.55), W(2.0 + i * 1.5, 0.4 - i * 0.55)]), shade('#94A3B8', dim), 0.35, 1);
+  fillP(spline([W(-3.8, -2.4), W(-3.9, -0.6), W(-2.6, -0.4), W(-2.4, -2.4)], true), '#000000', 0.07);
+}
+function handDraw(g, A, dim, side) {
+  var skin = shade(COL[g].skin, dim), k = g === 'f' ? 0.88 : 1, ol, i;
+  if (A.type === 'flat') {
+    ol = part(seg(A.wr, add(A.wr, A.hd, 7.4 * k)), [[0, 1.45 * k, 1.2 * k], [0.45, 1.5 * k, 1.1 * k], [0.8, 1.15 * k, 0.85 * k], [1, 0.7 * k, 0.55 * k]], side, skin, {shade: false, eE: 0.6});
+    for (i = 0; i < 2; i++) detail(ol, 1, 0.15 - i * 0.6, 7, 11, 0.25);
+  } else {
+    ol = part(seg(add(A.wr, A.hd, -0.4), add(A.wr, A.hd, 4.4 * k)), [[0, 1.6 * k, 1.6 * k], [0.35, 2.15 * k, 2.0 * k], [0.75, 2.05 * k, 1.9 * k], [1, 1.6 * k, 1.5 * k]], side, skin, {shade: false, eE: 0.7});
+    for (i = 0; i < 3; i++) { var m = ol.M[5 + i * 2]; strokeP(poly([add(m[0], m[1], m[2] * 0.95), add(m[0], m[1], m[2] * 0.3)]), '#000000', 0.25, 0.25); }
+    var th = ol.M[4]; fillP(ell(add(th[0], th[1], -th[3] * 0.55), 0.9 * k, 1.7 * k, Math.atan2(th[4][0], th[4][1]) / R), shade(skin, 0.94), 1, true);
+  }
+}
+function legSide(g, L, dim, J) {
+  var c = COL[g], P = PROF[g], skin = shade(c.skin, dim), bot = shade(c.bot, dim), flex = Math.abs(lerpA(0, Math.atan2(L.ank[0] - L.knee[0], L.ank[1] - L.knee[1]) / R - Math.atan2(L.knee[0] - L.hip[0], L.knee[1] - L.hip[1]) / R, 1));
+  var Cs = seg(L.knee, L.ank), Ct = seg(L.hip, L.knee), os, ot;
+  os = part(Cs, P.shank, 1, skin);
+  if (g === 'f') { os = part(Cs, P.shank, 1, bot, {t1: 0.9, capE: 'flat', grow: 0.2}); detail(os, -1, 0.5, 1, 6, 0.14); }
+  else { detail(os, -1, 0.55, 1, 6, 0.2); part(Cs, P.shank, 1, '#F1F5F9', {t0: 0.86, grow: 0.25, capS: 'flat', shade: false}); }
+  shoeSide(g, L.ank, L.ft, dim);
+  if (g === 'f') { ot = part(Ct, P.thigh, 1, bot, {grow: 0.25}); detail(ot, 1, 0.45, 2, 10, 0.13); if (flex > 40) fold(ot, -1, 12, 0.3); }
+  else {
+    ot = part(Ct, P.thigh, 1, skin); detail(ot, 1, 0.5, 7, 11, 0.18);
+    var oc = part(Ct, P.thigh, 1, bot, {t1: 0.56, capE: 'flat', grow: 0.4});
+    var hf = Math.abs(lerpA(0, Math.atan2(L.knee[0] - L.hip[0], L.knee[1] - L.hip[1]) / R - Math.atan2(J.tg[0], J.tg[1]) / R, 1));
+    if (hf < 140) fold(oc, 1, 4, 0.25);
+  }
+}
+function armSide(g, A, dim, props, name, J) {
+  var c = COL[g], P = PROF[g], skin = shade(c.skin, dim), Cu = seg(A.sho, A.el), ou;
+  ou = part(Cu, P.uarm, 1, skin);
+  detail(ou, 1, 0.1, 5, 11, 0.16);
+  if (g === 'h') part(Cu, P.uarm, 1, shade(c.top, dim), {t1: 0.44, capE: 'flat', grow: 0.35});
+  else part(Cu, P.uarm, 1, shade(c.top, dim), {t0: -0.06, t1: 0.06, capE: 'flat', grow: 0.25, shade: false});
+  var of = part(seg(A.el, A.wr), P.farm, 1, skin);
+  detail(of, 1, 0.45, 2, 6, 0.15);
+  handProps(props, name, J, g, dim);
+  handDraw(g, A, dim, 1);
+}
+function torsoSide(g, J) {
+  var c = COL[g], P = PROF[g], C = J.spine;
+  part(C, P.torso, -1, c.skin, {eE: 0.6});
+  if (g === 'h') {
+    part(C, P.torso, -1, c.bot, {t1: 0.17, capE: 'flat', grow: 0.4});
+    var os = part(C, P.torso, -1, c.top, {t0: 0.12, capS: 'flat', grow: 0.35, eE: 0.6});
+    detail(os, -1, 0.35, 2, 6, 0.14);
+  } else {
+    part(C, P.torso, -1, c.bot, {t1: 0.3, capE: 'flat', grow: 0.3});
+    part(C, P.torso, -1, shade(c.bot, 0.8), {t0: 0.22, t1: 0.3, capS: 'flat', capE: 'flat', grow: 0.32, shade: false});
+    part(C, P.torso, -1, c.top, {t0: 0.27, t1: 0.99, capS: 'flat', grow: 0.3, eE: 0.5});
+  }
+}
+function headSide(g, J) {
+  var c = COL[g], r = c.head, u = J.u, f = cw(u), h = J.head;
+  function W(x, y) { return add(add(h, f, x * r), u, y * r); }
+  part(seg(J.spine(0.9)[0], W(-0.1, -0.45)), PROF[g].neck, -1, c.skin, {shade: false});
+  var face = [[-0.92, 0.18], [-0.78, 0.62], [-0.38, 0.95], [0.12, 1.0], [0.52, 0.8], [0.7, 0.48], [0.74, 0.26], [0.7, 0.14], [0.84, -0.04], [0.88, -0.11], [0.74, -0.17], [0.77, -0.28], [0.72, -0.34], [0.75, -0.41], [0.68, -0.58], [0.46, -0.74], [0.2, -0.78], [-0.02, -0.62], [-0.3, -0.5], [-0.62, -0.42], [-0.85, -0.16]];
+  if (g === 'f') face = face.map(function (p) { return [p[0] * (p[0] > 0.5 ? 0.97 : 1), p[1]]; });
+  fillP(spline(face.map(function (p) { return W(p[0], p[1]); }), true), c.skin, 1, true);
+  fillP(spline([W(0.1, -0.2), W(0.55, -0.1), W(0.62, -0.55), W(0.2, -0.72)], true), '#000000', 0.06);
+  fillP(ell(W(-0.14, -0.04), 0.16 * r, 0.25 * r, Math.atan2(u[0], u[1]) / R), shade(c.skin, 0.9), 1, true);
+  fillP(ell(W(0.5, 0.15), 0.08 * r, 0.05 * r, Math.atan2(u[0], u[1]) / R), '#111827', 1);
+  strokeP(spline([W(0.4, 0.29), W(0.55, 0.33), W(0.68, 0.3)], false), c.hair, 0.55, 1);
+  strokeP(spline([W(0.73, -0.3), W(0.64, -0.31)], false), c.lip, 0.4, 0.8);
+  var hair = g === 'h'
+    ? [[0.66, 0.55], [0.55, 0.88], [0.2, 1.08], [-0.3, 1.06], [-0.74, 0.84], [-0.98, 0.4], [-0.99, 0.0], [-0.82, -0.22], [-0.62, -0.1], [-0.42, 0.24], [-0.22, 0.3], [-0.02, 0.44], [0.24, 0.56], [0.46, 0.64]]
+    : [[0.68, 0.56], [0.56, 0.92], [0.15, 1.1], [-0.35, 1.08], [-0.82, 0.84], [-1.03, 0.35], [-0.98, -0.16], [-0.76, -0.4], [-0.56, -0.16], [-0.38, 0.22], [-0.12, 0.42], [0.2, 0.56], [0.48, 0.66]];
+  fillP(spline(hair.map(function (p) { return W(p[0], p[1]); }), true), c.hair, 1, true);
+  strokeP(spline([W(0.3, 0.9), W(-0.2, 0.92), W(-0.7, 0.6)], false), '#FFFFFF', 0.4, 0.15);
+  if (g === 'f') ponytail(c, W(-0.92, 0.45), f, u, r);
+}
+function ponytail(c, a, f, u, r) { // tombe avec la gravité, ne traverse jamais le sol
+  var p = [a], d = unit(add([-f[0], -f[1]], u, 0.1)), w = [0.34, 0.36, 0.32, 0.25, 0.17, 0.09];
+  for (var i = 0; i < 5; i++) {
+    d = unit(add(d, [0, -1], 1.3)); var n = add(p[i], d, r * 0.42);
+    if (n[1] < HAIRY) { n[1] = HAIRY; d = [d[0] >= 0 ? 1 : -1, 0]; }
+    p.push(n);
+  }
+  var L = [], Rr = [];
+  for (i = 0; i < p.length; i++) { var tg = unit(sub(p[Math.min(i + 1, p.length - 1)], p[Math.max(i - 1, 0)])), n2 = ccw(tg); L.push(add(p[i], n2, w[i] * r)); Rr.push(add(p[i], n2, -w[i] * r)); }
+  fillP(spline(L.concat(Rr.reverse()), true), c.hair, 1, true);
+  fillP(circ(add(a, sub(p[1], a), 0.25), 0.22 * r), c.acc, 1);
+}
+
+// ---------- corps : vue de face ----------
+function shoeFront(g, ank, s) {
+  var k = COL[g].foot;
+  fillP(spline([add(ank, [-3.0 * k, -2.6]), add(ank, [3.0 * k, -2.6]), add(ank, [3.4 * k, -3.6]), add(ank, [-3.4 * k, -3.6])], true), '#D5DCE5', 1, true);
+  fillP(spline([add(ank, [-2.9 * k, -2.7]), add(ank, [-2.6 * k, 0.6]), add(ank, [0, 1.6]), add(ank, [2.6 * k, 0.6]), add(ank, [2.9 * k, -2.7])], true), '#F8FAFC', 1, true);
+  strokeP(poly([add(ank, [-1.2 * k, 0.4]), add(ank, [1.2 * k, 0.4])]), '#94A3B8', 0.35, 1);
+  strokeP(poly([add(ank, [s * 2.6 * k, -1.2]), add(ank, [s * 1.2 * k, -2.0])]), COL[g].acc, 0.7, 1);
+}
+function legFront(g, L, s) {
+  var c = COL[g], P = PROF[g], skin = c.skin, bot = c.bot, Cs = seg(L.knee, L.ank), Ct = seg(L.hip, L.knee), os;
+  os = part(Cs, P.fshank, s, skin);
+  if (g === 'f') part(Cs, P.fshank, s, bot, {t1: 0.9, capE: 'flat', grow: 0.2}); else part(Cs, P.fshank, s, '#F1F5F9', {t0: 0.86, grow: 0.25, capS: 'flat', shade: false});
+  shoeFront(g, L.ank, s);
+  var top = {t0: -0.1, capS: 'flat'}; // haut de cuisse plat : se fond dans le bassin
+  if (g === 'f') part(Ct, P.fthigh, s, bot, merge(top, {grow: 0.25}));
+  else { var ot = part(Ct, P.fthigh, s, skin, top); detail(ot, 1, 0.4, 8, 11, 0.18); part(Ct, P.fthigh, s, bot, merge(top, {t1: 0.56, capE: 'flat', grow: 0.4})); }
+}
+function torsoFront(g, J) {
+  var c = COL[g], P = PROF[g], C = J.spine;
+  part(C, P.ftorso, -1, c.skin, {t0: -0.05, capS: 'flat'}); // bassin : les cuisses (dessinées après) le recouvrent
+  if (g === 'h') { part(C, P.ftorso, -1, c.bot, {t0: -0.05, capS: 'flat', t1: 0.17, capE: 'flat', grow: 0.4}); part(C, P.ftorso, -1, c.top, {t0: 0.12, capS: 'flat', grow: 0.3, eE: 0.5}); }
+  else { part(C, P.ftorso, -1, c.bot, {t0: -0.05, capS: 'flat', t1: 0.3, capE: 'flat', grow: 0.3}); part(C, P.ftorso, -1, c.top, {t0: 0.27, t1: 0.97, capS: 'flat', grow: 0.3, eE: 0.4}); }
+  var u = J.tg, s = cw(u), nb = J.spine(0.99)[0];
+  strokeP(spline([add(nb, s, -3.2), add(nb, u, -2.6), add(nb, s, 3.2)], false), shade(c.top, 0.6), 0.5, 1);
+}
+function headFront(g, J) {
+  var c = COL[g], r = c.head, u = J.u, s = cw(u), h = J.head;
+  function W(x, y) { return add(add(h, s, x * r), u, y * r); }
+  function M(list) { return list.map(function (p) { return W(p[0], p[1]); }); }
+  part(seg(J.spine(0.95)[0], W(0, -0.5)), [[0, 2.8, 2.8], [1, 2.4, 2.4]], -1, c.skin, {shade: false});
+  if (g === 'f') fillP(spline(M([[0.9, -0.5], [0.95, 0.4], [0.7, 0.95], [0, 1.12], [-0.7, 0.95], [-0.95, 0.4], [-0.9, -0.5], [0, -0.3]]), true), shade(c.hair, 0.85), 1);
+  [-1, 1].forEach(function (k) { fillP(ell(W(0.82 * k, -0.02), 0.15 * r, 0.24 * r, Math.atan2(u[0], u[1]) / R), shade(c.skin, 0.9), 1, true); });
+  fillP(spline(M([[0, -1.0], [0.42, -0.88], [0.7, -0.5], [0.8, 0], [0.74, 0.5], [0.45, 0.88], [0, 0.98], [-0.45, 0.88], [-0.74, 0.5], [-0.8, 0], [-0.7, -0.5], [-0.42, -0.88]]), true), c.skin, 1, true);
+  [-1, 1].forEach(function (k) {
+    fillP(ell(W(0.31 * k, 0.08), 0.085 * r, 0.06 * r, Math.atan2(u[0], u[1]) / R), '#111827', 1);
+    strokeP(spline(M([[0.18 * k, 0.26], [0.32 * k, 0.3], [0.46 * k, 0.26]]), false), c.hair, 0.5, 1);
+  });
+  strokeP(spline(M([[0.02, 0.02], [0.08, -0.28], [-0.05, -0.31]]), false), shade(c.skin, 0.7), 0.35, 1);
+  strokeP(spline(M([[-0.2, -0.52], [0, -0.57], [0.2, -0.52]]), false), c.lip, 0.45, 1);
+  var hair = g === 'h'
+    ? [[0.84, 0.15], [0.87, 0.55], [0.6, 0.94], [0, 1.1], [-0.6, 0.94], [-0.87, 0.55], [-0.84, 0.15], [-0.7, 0.42], [-0.35, 0.62], [0, 0.58], [0.35, 0.66], [0.7, 0.45]]
+    : [[0.86, -0.25], [0.92, 0.3], [0.75, 0.86], [0.1, 1.12], [-0.6, 1.0], [-0.92, 0.45], [-0.86, -0.25], [-0.74, 0.0], [-0.66, 0.45], [-0.3, 0.7], [0.08, 0.62], [0.5, 0.68], [0.72, 0.3], [0.76, -0.05]];
+  fillP(spline(M(hair), true), c.hair, 1, true);
+}
+function armFront(g, A, s, props, name, J) {
+  var c = COL[g], P = PROF[g], Cu = seg(A.sho, A.el);
+  var ou = part(Cu, P.fuarm, s, c.skin); detail(ou, 1, 0.1, 4, 10, 0.16);
+  if (g === 'h') part(Cu, P.fuarm, s, c.top, {t1: 0.42, capE: 'flat', grow: 0.25});
+  part(seg(A.el, A.wr), P.farm, s, c.skin);
+  handProps(props, name, J, g, 1);
+  handDraw(g, A, 1, s);
+}
+
+// ---------- matériel ----------
+function hexa(cn, r, col) {
+  var p = [], q = [];
+  for (var i = 0; i < 6; i++) { var a = (i * 60 + 30) * R; p.push(add(cn, [Math.cos(a), Math.sin(a)], r)); q.push(add(add(cn, [0.7, -0.5]), [Math.cos(a), Math.sin(a)], r)); }
+  fillP(poly(q, true), shade(col, 0.7), 1, true);
+  fillP(poly(p, true), col, 1, true);
+  fillP(poly([p[0], p[1], p[2], cn], true), '#FFFFFF', 0.12);
+  fillP(circ(cn, r * 0.35), shade(col, 1.35), 1);
+}
+function dumbbell(pr, J, dim) {
+  var h = J[pr.at], r = pr.r || 3.2, col = shade(EQ.iron, dim);
+  if (pr.mode === 'v') { // haltère vertical (goblet) : vu de profil
+    fillP(rrect(h[0] - 1.0, h[1] - 9, h[0] + 1.0, h[1] + 1, 0.4), shade(EQ.metal, dim), 1, true);
+    fillP(rrect(h[0] - r, h[1] + 0.6, h[0] + r, h[1] + 5.2, 0.8), col, 1, true);
+    fillP(rrect(h[0] - r, h[1] - 12.6, h[0] + r, h[1] - 8.0, 0.8), col, 1, true);
+    fillP(rrect(h[0] - r + 0.5, h[1] + 3.8, h[0] + r - 0.5, h[1] + 4.6, 0.3), '#FFFFFF', 0.12);
+    return;
+  }
+  var o = pr.o || [2.4, 1.5];
+  hexa(add(h, o), r, col);
+  strokeP(poly([add(h, o), add(h, o, -1)]), shade(EQ.metal, dim), 1.3, 1);
+  hexa(add(h, o, -1), r, col);
+}
+function handle(pr, J, dim) {
+  var h = J[pr.at];
+  if (pr.kind === 'v') fillP(poly([add(h, [-1.2, 1.2]), add(h, [3.2, 0.2]), add(h, [-1.2, -1.2])], true), shade(EQ.metalD, dim), 1, true);
+  else fillP(circ(h, 1.3), shade(EQ.iron, dim), 1, true);
+}
+function handProps(props, name, J, g, dim) {
+  props.forEach(function (pr) { if (pr.at === name && (pr.t === 'db' || pr.t === 'handle')) (pr.t === 'db' ? dumbbell : handle)(pr, J, dim); });
+}
+function pad(p0, p1, th) { // coussin : surface supérieure p0 -> p1, épaisseur du côté horaire
+  var v = unit(sub(p1, p0)), n = cw(v), r = Math.min(1.6, Math.abs(th) / 2), pts = [add(p0, v, r), add(p1, v, -r), add(add(p1, n, th / 2), v, 0.4), add(add(p1, n, th), v, -r), add(add(p0, n, th), v, r), add(add(p0, n, th / 2), v, -0.4)];
+  fillP(spline(pts, true), EQ.pad, 1, true);
+  fillP(spline([add(p0, v, r + 0.5), add(p1, v, -r - 0.5), add(add(p1, v, -r - 0.5), n, th * 0.3), add(add(p0, v, r + 0.5), n, th * 0.3)], true), '#FFFFFF', 0.1);
+  strokeP(poly([add(add(p0, n, th * 0.62), v, r + 1), add(add(p1, n, th * 0.62), v, -r - 1)]), '#94A3B8', 0.2, 0.5);
+}
+function post(a, b, w) { strokeP(poly([a, b]), EQ.metalD, w || 1.6, 1); strokeP(poly([a, b]), EQ.metal, (w || 1.6) * 0.45, 1); }
+function prop(pr, J, g) {
+  var i;
+  switch (pr.t) {
+    case 'bench':
+      (pr.legs || []).forEach(function (x) { post([x, pr.y - 2], [x, 0.6], 1.8); strokeP(poly([[x - 3.5, 0.6], [x + 3.5, 0.6]]), EQ.metalD, 1.2, 1); });
+      pad([pr.x0, pr.y], [pr.x1, pr.y], pr.th || 4.5); break;
+    case 'pad': pad([pr.p[0], pr.p[1]], [pr.p[2], pr.p[3]], pr.th || 4); break;
+    case 'post': post([pr.p[0], pr.p[1]], [pr.p[2], pr.p[3]], pr.w); break;
+    case 'tower':
+      fillP(rrect(pr.x, 0, pr.x + pr.w, pr.y1, 0.8), EQ.frame, 1, true);
+      fillP(rrect(pr.x + 1.2, 1.2, pr.x + pr.w - 1.2, pr.y1 - 1.2, 0.5), '#E2E8F0', 1);
+      for (i = 0; i < 6; i++) fillP(rrect(pr.x + 2, 2 + i * 2.3, pr.x + pr.w - 2, 3.9 + i * 2.3, 0.3), EQ.iron, 1);
+      strokeP(poly([[pr.x + pr.w / 2, 16], [pr.x + pr.w / 2, pr.y1 - 3]]), EQ.metalD, 0.5, 1); break;
+    case 'pulley':
+      post(pr.from || pr.at, pr.at, 1.2);
+      fillP(circ(pr.at, pr.r || 2.6), EQ.metalD, 1, true); fillP(circ(pr.at, (pr.r || 2.6) * 0.65), EQ.metal, 1); fillP(circ(pr.at, 0.5), EQ.iron, 1); break;
+    case 'cable':
+      strokeP(poly([pr.from].concat(pr.via ? [pr.via] : [], [Array.isArray(pr.to) ? pr.to : J[pr.to]])), EQ.cable, 0.5, 1); break;
+    case 'mat': fillP(rrect(pr.x0, 0, pr.x1, 1.3, 0.6), '#94A3B8', 1); break;
+    case 'roller': post(pr.from, pr.at, 1.4); fillP(circ(pr.at, pr.r || 2.6), EQ.pad, 1, true); break;
+    case 'plate': {
+      var c = add(add(J.hip, J.ant, pr.off[0]), J.tg, pr.off[1]), r = pr.r || 11;
+      fillP(circ(c, r), '#1F2937', 1, true); fillP(circ(c, r * 0.8), '#374151', 1); fillP(circ(c, r * 0.72), '#1F2937', 1);
+      fillP(circ(c, r * 0.24), '#9CA3AF', 1, true); fillP(circ(c, r * 0.11), '#E5E7EB', 1);
+      fillP(spline([add(c, [-r * 0.7, r * 0.45]), add(c, [-r * 0.2, r * 0.85]), add(c, [-r * 0.1, r * 0.7]), add(c, [-r * 0.55, r * 0.35])], true), '#FFFFFF', 0.12); break;
+    }
+    case 'sled': { // presse à cuisses : plateau sous les pieds + disques
+      var L = J.leg, f = dir(L.ft), up = ccw(f), b = add(L.ank, up, -3.9), p0 = add(b, f, -9), p1 = add(b, f, 17);
+      var back = add(mid(p0, p1), up, -9);
+      fillP(circ(back, 8.5), EQ.iron, 1, true); fillP(circ(back, 6.5), '#374151', 1); fillP(circ(back, 1.4), EQ.metal, 1);
+      post(add(back, f, -6), add(back, f, 6), 1.6);
+      fillP(poly([p0, p1, add(p1, up, -2.6), add(p0, up, -2.6)], true), EQ.metalD, 1, true);
+      strokeP(poly([add(p0, up, -0.6), add(p1, up, -0.6)]), EQ.metal, 0.6, 1); break;
+    }
+  }
+}
+function layer(props, name, J, g) {
+  props.forEach(function (pr) {
+    if (pr.t === 'db' || pr.t === 'handle') return;
+    var l = pr.layer || (pr.t === 'plate' ? 'front' : pr.t === 'cable' ? 'mid' : 'back');
+    if (l === name) prop(pr, J, g);
+  });
+}
+function floorShadow(J) {
+  var xs = [J.leg.ank, J.leg2.ank, J.hip, J.leg.knee, J.hand, J.hand2].filter(function (p) { return p[1] < 12; }).map(function (p) { return p[0]; });
+  if (!xs.length) return;
+  var a = Math.min.apply(null, xs) - 6, b = Math.max.apply(null, xs) + 9;
+  fillP(ell([(a + b) / 2, 0.2], (b - a) / 2, 1.3), '#0F172A', 0.1);
+}
+function draw(g, q, J, props) {
+  layer(props, 'back', J, g);
+  floorShadow(J);
+  if (q.view === 'front') {
+    layer(props, 'mid', J, g);
+    torsoFront(g, J);
+    legFront(g, J.leg2, -1); legFront(g, J.leg, 1);
+    headFront(g, J);
+    armFront(g, J.arm2, -1, props, 'hand2', J); armFront(g, J.arm, 1, props, 'hand', J);
+  } else {
+    legSide(g, J.leg2, 0.8, J); armSide(g, J.arm2, 0.8, props, 'hand2', J);
+    layer(props, 'mid', J, g);
+    torsoSide(g, J); headSide(g, J);
+    legSide(g, J.leg, 1, J); armSide(g, J.arm, 1, props, 'hand', J);
+  }
+  layer(props, 'front', J, g);
+}
+
+// ---------- poses et animation ----------
+var POSES = {};
+function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
+var TGT = ['ik', 'ikt', 'ikj'];
+function merge(a, b) {
+  var o = {}, k;
+  for (k in a) o[k] = a[k];
+  if (TGT.some(function (x) { return x in b; })) TGT.forEach(function (x) { delete o[x]; }); // une nouvelle cible remplace l'ancienne
+  for (k in b) o[k] = isObj(a[k]) && isObj(b[k]) ? merge(a[k], b[k]) : b[k];
+  return o;
+}
+function resolve(q, g) { // cibles relatives (au buste, à une articulation) -> points fixes, pour pouvoir interpoler
+  var J = solve(g, q), o = merge(q, {});
+  ['A', 'A2', 'L', 'L2'].forEach(function (k) {
+    var s = q[k]; if (!s || !(s.ikt || s.ikj)) return;
+    var n = {}, x; for (x in s) if (x !== 'ikt' && x !== 'ikj') n[x] = s[x];
+    n.ik = target(J, s, k === 'A2' ? J.shoL : J.shoR); o[k] = n;
+  });
+  return o;
+}
+var G = 'h';
+function kf(ex, i) { var q = merge(ex.kf[0], ex.kf[i]); q.view = ex.view || 'side'; return resolve(q, G); }
+var ANG = {t: 1, n: 1, th: 1, sh: 1, ft: 1, ua: 1, fa: 1, ha: 1};
+function interp(a, b, u) {
+  if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * u;
+  if (Array.isArray(a)) return a.map(function (x, i) { return interp(x, b[i], u); });
+  if (isObj(a)) { var o = {}, k; for (k in a) o[k] = b[k] == null ? a[k] : ANG[k] ? lerpA(a[k], b[k], u) : interp(a[k], b[k], u); return o; }
+  return a;
+}
+function ease(x) { return x * x * (3 - 2 * x); }
+function cycle(ex) { return ex.seq.reduce(function (s, e) { return s + e[1] + e[2]; }, 0); }
+function sample(ex, time) { // descente lente, remontée contrôlée, pauses en haut et en bas
+  var seq = ex.seq, T = cycle(ex);
+  if (!(T > 0) || seq.length < 2) return kf(ex, seq[0][0]);
+  var x = ((time % T) + T) % T, i, starts = [], acc = 0;
+  for (i = 0; i < seq.length; i++) { starts.push(acc); acc += seq[i][1] + seq[i][2]; }
+  for (i = seq.length - 1; i > 0 && x < starts[i]; i--);
+  if (x < starts[i] + seq[i][1]) return kf(ex, seq[i][0]);
+  var m0 = i; while (m0 > 0 && seq[m0][1] === 0) m0--;          // début du mouvement (dernière pause)
+  var m1 = i; while (seq[(m1 + 1) % seq.length][1] === 0 && m1 + 1 < seq.length) m1++;
+  var a = starts[m0] + seq[m0][1], D = 0, j;
+  for (j = m0; j <= m1; j++) D += seq[j][2] + (j > m0 ? seq[j][1] : 0);
+  var e = ease(clamp((x - a) / D, 0, 1)) * D;
+  for (j = m0; j <= m1; j++) { if (e <= seq[j][2] || j === m1) break; e -= seq[j][2]; }
+  var u = clamp(e / seq[j][2], 0, 1);
+  return interp(kf(ex, seq[j][0]), kf(ex, seq[(j + 1) % seq.length][0]), u);
+}
+function poseAt(key, when) {
+  var ex = POSES[key], q = when === 'peak' ? kf(ex, ex.peak || 0) : (when === 'start' || when == null) ? kf(ex, 0) : sample(ex, when);
+  q.view = ex.view || 'side';
+  return q;
+}
+function render(key, g, when) {
+  var ex = POSES[key];
+  OUT = []; TX = COL[g].scale; HAIRY = ex.hairY || 1.2; G = g;
+  var q = poseAt(key, when), J = solve(g, q);
+  draw(g, q, J, ex.props || []);
+  OUT.err = J.err;
+  return OUT;
+}
+function svg(key, g, when) {
+  return '<g transform="scale(1,-1)">' + render(key, g, when).map(function (p) {
+    return '<path d="' + p.d + '" fill="' + (p.f || 'none') + '"' + (p.a < 1 ? ' opacity="' + p.a + '"' : '') +
+      (p.s ? ' stroke="' + p.s + '" stroke-width="' + p.w + '" stroke-linecap="round" stroke-linejoin="round"' : '') + '/>';
+  }).join('') + '</g>';
+}
+var API = {init: function (p) { POSES = p; }, render: render, svg: svg, cycle: function (k) { return cycle(POSES[k]); }, keys: function () { return Object.keys(POSES).filter(function (k) { return k[0] !== '_'; }); }, isHold: function (k) { return POSES[k].seq.length < 2; }};
+root.R12Fig = API;
+
+// ---------- ligne de commande (node) : guide | frames N | check ----------
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = API;
+  if (typeof require !== 'undefined' && require.main === module) {
+    var fs = require('fs'), path = require('path');
+    API.init(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'poses.json'), 'utf8')));
+    var mode = process.argv[2], N = +process.argv[3] || 8, res = {}, bad = [];
+    API.keys().forEach(function (k) {
+      ['h', 'f'].forEach(function (g) {
+        res[k] = res[k] || {hold: API.isHold(k)};
+        if (mode === 'guide') res[k][g] = [render(k, g, 'start'), render(k, g, 'peak')];
+        else if (mode === 'frames') { var T = cycle(POSES[k]), fr = []; for (var i = 0; i < N; i++) fr.push(render(k, g, T * i / N)); res[k][g] = fr; }
+        else if (mode === 'check') {
+          var T2 = cycle(POSES[k]) || 1, worst = 0;
+          for (var s = 0; s <= 48; s++) {
+            var pr = render(k, g, T2 * s / 48);
+            if (JSON.stringify(pr).indexOf('NaN') >= 0) bad.push(k + ' ' + g + ' : NaN');
+            worst = Math.max(worst, pr.err);
+          }
+          ['start', 'peak'].forEach(function (w) { worst = Math.max(worst, render(k, g, w).err); });
+          if (worst > 0.35) bad.push(k + ' ' + g + ' : un pied ou une main ne touche pas son appui (écart ' + worst.toFixed(2) + ')');
+        }
+      });
+    });
+    if (mode === 'check') { if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log('OK : ' + API.keys().length + ' exercices animés sans erreur'); }
+    else process.stdout.write(JSON.stringify(res));
+  }
+}
+})(typeof window !== 'undefined' ? window : this);
+
+/*FIG-END*/
+R12Fig.init(POSES);
+// animation : ~30 images/s, seulement pour les dessins visibles ; image fixe si l'utilisateur limite les animations
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,T0=Date.now(),LT=0;
+function fig(){var g=st._g=="f"?"f":"h",now=(Date.now()-T0)/1000,H=window.innerHeight;document.querySelectorAll("svg.fg").forEach(function(sv){var r=sv.getBoundingClientRect();if(r.bottom<0||r.top>H)return;sv.innerHTML=R12Fig.svg(sv.getAttribute("data-k"),g,RM?null:now)})}
+function loop(ts){if(!LT||ts-LT>33){LT=ts;fig()}if(!RM)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+render();showMaj();checkUpdate();setInterval(checkUpdate,30*60*1000);
+</script>
+</body>
+</html>
